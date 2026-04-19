@@ -1,0 +1,44 @@
+#include <Arduino.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <SPIFFS.h>
+
+const char* ssid = "ReatorPirose";
+
+WebServer server(80);
+
+void handleRoot() {
+  File file = SPIFFS.open("/index.html", "r");
+  if (!file) {
+    server.send(404, "text/plain", "index.html nao encontrado");
+    return;
+  }
+  server.streamFile(file, "text/html");
+  file.close();
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  if (!SPIFFS.begin(true)) {
+    Serial.println("Erro ao montar SPIFFS");
+    while (true);
+  }
+
+  WiFi.softAP(ssid);
+  Serial.print("Conecte no WiFi: ");
+  Serial.println(ssid);
+  Serial.print("IP: ");
+  Serial.println(WiFi.softAPIP());
+
+  server.on("/", HTTP_GET, handleRoot);
+  server.serveStatic("/", SPIFFS, "/");
+  server.begin();
+
+  Serial.println("Servidor iniciado");
+}
+
+void loop() {
+  server.handleClient();
+}

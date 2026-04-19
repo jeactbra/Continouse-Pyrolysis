@@ -1,0 +1,274 @@
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #111827;
+  --bg-header: #020617;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --accent: #38bdf8;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --border: #1f2933;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--bg-header);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#clock {
+  margin-left: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.header-right select,
+.header-right button {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.header-right button {
+  cursor: pointer;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  margin: 0 0 14px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+/* ===== LAYOUT SUPERIOR ===== */
+.top-layout {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  margin: 20px;
+}
+
+.top-layout > .card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* formulário menor */
+.card-form {
+  flex: 1;
+  max-width: 420px;
+}
+
+/* reator maior */
+.card-reactor {
+  flex: 2.5;
+  min-width: 500px;
+}
+
+/* ===== FORM ===== */
+label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+input,
+select,
+textarea {
+  margin-top: 6px;
+  background: #020617;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0; /* espaço ENTRE campos */
+}
+
+/* label vira apenas empilhamento */
+.form-grid label,
+.card-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+/* inputs ocupam tudo */
+.card-form input,
+.card-form select,
+.card-form textarea {
+  width: 100%;
+}
+
+.card-form textarea {
+  min-height: 90px;
+}
+
+
+.hidden {
+  display: none;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.actions button {
+  background: var(--accent);
+  color: #020617;
+  border: none;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== SWITCH ===== */
+.switch {
+  position: relative;
+  width: 46px;
+  height: 22px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #374151;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: 0.2s;
+}
+
+input:checked + .slider {
+  background: var(--success);
+}
+
+input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+#collectState {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===== SVG ===== */
+.svg-container {
+  background: #020617;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+
+  display: flex;
+  justify-content: center;   /* centraliza horizontal */
+  align-items: center;       /* centraliza vertical */
+
+  height: 100%;
+}
+
+.svg-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+
+svg text {
+  fill: var(--text-main);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ===== TABLE ===== */
+section.card {
+  margin: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1100px) {
+  .top-layout {
+    flex-direction: column;
+  }
+
+  .card-form,
+  .card-reactor {
+    max-width: 100%;
+  }
+}

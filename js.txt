@@ -1,0 +1,85 @@
+// -------- relógio --------
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// -------- operador --------
+function handleOperator() {
+  const op = document.getElementById("operator").value;
+  document.getElementById("otherOperatorLabel")
+    .classList.toggle("hidden", op !== "Outros");
+}
+
+// -------- coleta --------
+function toggleCollection() {
+  const on = document.getElementById("collectToggle").checked;
+  document.getElementById("collectState").textContent =
+    on ? "Coleta ligada" : "Coleta desligada";
+}
+
+// -------- salvar experimento --------
+function saveExperiment() {
+  const data = {
+    name: expName.value,
+    operator: operator.value === "Outros"
+      ? otherOperator.value
+      : operator.value,
+    targetTemp: targetTemp.value,
+    notes: notes.value
+  };
+
+  console.log("Experimento (mock):", data);
+  alert("Dados do experimento salvos (mock)");
+}
+
+// -------- download --------
+function downloadFile() {
+  const f = document.getElementById("fileSelect").value;
+  if (!f) return alert("Selecione um arquivo");
+  window.location = "/download?file=" + f;
+}
+
+// -------- mock de dados --------
+function updateData() {
+  const data = {
+    T1: 420 + Math.random() * 5,
+    T2: 435 + Math.random() * 5,
+    T3: 410 + Math.random() * 5,
+    T4: 395 + Math.random() * 5,
+    T5: 120 + Math.random() * 5,
+    CT1: { I: 12.4, RPM: 32 },
+    CT2: { I: 8.9, RPM: 28 }
+  };
+
+  document.getElementById("T1").textContent = `T1: ${data.T1.toFixed(1)} °C`;
+  document.getElementById("T2").textContent = `T2: ${data.T2.toFixed(1)} °C`;
+  document.getElementById("T3").textContent = `T3: ${data.T3.toFixed(1)} °C`;
+  document.getElementById("T4").textContent = `T4: ${data.T4.toFixed(1)} °C`;
+  document.getElementById("T5").textContent = `T5: ${data.T5.toFixed(1)} °C`;
+
+  document.getElementById("CT1").textContent =
+    `I: ${data.CT1.I.toFixed(1)} A | RPM: ${data.CT1.RPM}`;
+
+  document.getElementById("CT2").textContent =
+    `I: ${data.CT2.I.toFixed(1)} A | RPM: ${data.CT2.RPM}`;
+
+  const table = document.getElementById("dataTable");
+  table.innerHTML = `
+    <tr><td>T1</td><td>${data.T1.toFixed(1)} °C</td></tr>
+    <tr><td>T2</td><td>${data.T2.toFixed(1)} °C</td></tr>
+    <tr><td>T3</td><td>${data.T3.toFixed(1)} °C</td></tr>
+    <tr><td>T4</td><td>${data.T4.toFixed(1)} °C</td></tr>
+    <tr><td>T5</td><td>${data.T5.toFixed(1)} °C</td></tr>
+    <tr><td>CT1 Corrente</td><td>${data.CT1.I.toFixed(1)} A</td></tr>
+    <tr><td>CT1 RPM</td><td>${data.CT1.RPM}</td></tr>
+    <tr><td>CT2 Corrente</td><td>${data.CT2.I.toFixed(1)} A</td></tr>
+    <tr><td>CT2 RPM</td><td>${data.CT2.RPM}</td></tr>
+  `;
+}
+
+setInterval(updateData, 1000);
+updateData();
